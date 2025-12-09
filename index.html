@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <!-- Character encoding -->
+    <meta charset="UTF-8" />
+
+    <!-- Page title -->
+    <title>Video Player-JavaScript</title>
+
+    <!-- Responsive viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Boxicons icon library -->
+    <link
+      href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Main section wrapper -->
+    <section>
+      <!-- Container for video player and video list -->
+      <div class="container">
+        <!-- Main video display area -->
+        <div class="main-video">
+          <!-- Video element for playing selected video -->
+          <video src="videos/button.mp4" autoplay muted controls></video>
+
+          <!-- Close icon to exit the video player -->
+          <i class="bx bx-x close"></i>
+        </div>
+
+        <!-- Video thumbnail / preview items -->
+        <div class="videos">
+          <video src="videos/productCard.mp4"></video>
+          <i class="bx bx-play-circle"></i>
+        </div>
+
+        <div class="videos">
+          <video src="videos/productCard.mp4"></video>
+          <i class="bx bx-play-circle"></i>
+        </div>
+
+        <div class="videos">
+          <video src="videos/productCard.mp4"></video>
+          <i class="bx bx-play-circle"></i>
+        </div>
+
+        <div class="videos">
+          <video src="videos/productCard.mp4"></video>
+          <i class="bx bx-play-circle"></i>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Select the main section element
+      const section = document.querySelector("section"),
+        // Select the main video element
+        mainVideo = document.querySelector(".main-video video"),
+        // Select all video preview containers
+        videos = document.querySelectorAll(".videos"),
+        // Select the close button icon
+        close = document.querySelector(".close");
+
+      // Loop through all video thumbnails
+      for (var i = 0; i < videos.length; i++) {
+        // Add click event to each video thumbnail
+        videos[i].addEventListener("click", (e) => {
+          // Store the clicked element
+          const target = e.target;
+
+          // Show the video player section
+          section.classList.add("active");
+
+          // Mark the clicked video as active
+          target.classList.add("active");
+
+          // Get the source of the clicked video
+          let src = document.querySelector(".videos.active video").src;
+
+          // Update the main video source
+          mainVideo.src = src;
+
+          // Add click event to close button
+          close.addEventListener("click", () => {
+            // Hide the video player
+            section.classList.remove("active");
+
+            // Remove active state from the clicked video
+            target.classList.remove("active");
+
+            // Stop video playback by clearing the source
+            mainVideo.src = "";
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
